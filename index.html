@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
+  <title>A.O.W.I — Actions HUD (Pro)</title>
+  <link rel="manifest" href="manifest.json?v=8.3"/>
+  <link rel="icon" type="image/png" href="icon-192.png"/>
+  <meta name="theme-color" content="#0b1020"/>
+  <link rel="stylesheet" href="style.css?v=8.3"/>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      🤖 <strong>A.O.W.I</strong> Actions HUD <span class="pill">v8.3 Pro • offline</span>
+    </div>
+    <div class="right">
+      <select id="view">
+        <option value="cards">A.O.W.I Cards</option>
+        <option value="table" selected>A.O.W.I Execution (Table)</option>
+      </select>
+      <select id="posture">
+        <option value="conservative">Conservative</option>
+        <option value="classic" selected>Classic</option>
+        <option value="classicPlus">Classic+</option>
+        <option value="aggressive">Aggressive</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel inputs">
+      <div class="row">
+        <label>Price</label>
+        <input id="price" inputmode="decimal" placeholder="3335.69"/>
+        <label>ATR(14) (H1)</label>
+        <input id="atr" inputmode="decimal" placeholder="6.81"/>
+        <button id="analyze">Analyze</button>
+        <button id="clearBtn" class="ghost">Clear</button>
+      </div>
+      <div class="row">
+        <label>Add screenshots (optional)</label>
+        <input id="shots" type="file" accept="image/*" multiple/>
+        <span class="hint">Tip: H1 ATR(14) is best for anchoring. Screenshots are optional; the engine works fully offline with manual inputs.</span>
+      </div>
+    </section>
+
+    <section class="panel" id="snapshotPanel">
+      <h3>Snapshots</h3>
+      <div id="snapSummary" class="summary"></div>
+      <pre id="logs" class="logs"></pre>
+    </section>
+
+    <section id="results" class="results"></section>
+  </main>
+
+  <footer class="foot">
+    <span id="anchorPill">Anchor —</span>
+    <span>• Tap “Analyze” after changing inputs</span>
+  </footer>
+
+  <script src="app.js?v=8.3"></script>
+  <!-- Optional OCR: will be used only if screenshots are added and network is available -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js?v=8.3').catch(()=>{});
+    });
+  }
+  </script>
+</body>
+</html>
